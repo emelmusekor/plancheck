@@ -162,6 +162,7 @@ parameter is zero. A compound claim is usually false in more than one way; list 
 | `examples/rochon_check.py` | Shapiro-Wilk pretest, then t or Mann-Whitney | 15 published rates (Rochon et al., 2012) recomputed; output in `results/rochon_check/` |
 | `examples/mixture_regression.py` | Gaussian mixture with BIC, then logistic regression of the classes; three false scenarios, two rules | protocol in `criteria/`, output in `results/mixture_regression/`; run on GitHub with `.github/workflows/simulate_mixture.yml` |
 | `examples/mixture_direct_effects.py` | the same with a model that includes the direct effects of the covariate, then a likelihood-ratio test (rule 3) | protocol in `criteria/`, output (`revision_*`) in `results/mixture_regression/`; run on GitHub with `.github/workflows/simulate_mixture_revision.yml` |
+| `examples/mediation_claim.py` | two regressions; the claim "the effect is fully mediated" with six false scenarios | output in `results/mediation_claim/`; shows a scenario that a larger sample does not repair |
 | `examples/toy_mixture.py` | Gaussian mixture with BIC, then logistic regression of the class split | needs scikit-learn; reproduces `plan_check_template.py` of the archive |
 
 All examples use simulated data only.

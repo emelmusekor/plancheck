@@ -1,0 +1,42 @@
+{
+  "seed": 20270108,
+  "R": 20000,
+  "n": 200,
+  "workers": 1,
+  "scenarios": {
+    "true": "full mediation",
+    "false": [
+      "no effects",
+      "M does not affect Y",
+      "X does not affect M",
+      "direct effect of 0.1",
+      "direct effect of -0.1",
+      "common cause of M and Y"
+    ]
+  },
+  "target": "full mediation",
+  "settings": {},
+  "criteria": {
+    "rel_bias": 0.1,
+    "small_truth": 0.05,
+    "small_bias_sd": 0.1,
+    "coverage": [
+      0.91,
+      0.98
+    ],
+    "power": 0.8,
+    "alpha": 0.05,
+    "typeI_k": 2.0,
+    "plan_true": 0.8,
+    "plan_false": 0.05,
+    "band": 2.0,
+    "max_failed": 0.05
+  },
+  "python": "3.14.4",
+  "plancheck": "0.3.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "started": "2026-12-26T16:24:40+09:00",
+  "elapsed_seconds": 303.29
+}

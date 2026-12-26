@@ -154,3 +154,23 @@ def test_mixture_with_direct_effects():
 def stats_p(lr):
     from scipy import stats
     return stats.chi2.sf(lr, 1)
+
+
+def test_mediation_example():
+    """The coefficients and p values equal those of scipy: a simple regression, and regressions of residuals with partial correlations."""
+    import numpy as np
+    from scipy import stats
+    import mediation_claim as M
+    x, m, y = d = M.generate(np.random.default_rng(3), 120, "common cause of M and Y")
+    row = M.paths(d)
+    lr = stats.linregress(x, m)
+    assert row["a"][0] == pytest.approx(lr.slope) and row["a"][3] == pytest.approx(lr.pvalue)
+    for name, p, q in (("b", m, x), ("c", x, m)):
+        res = [v - np.polyval(np.polyfit(q, v, 1), q) for v in (p, y)]
+        r, df = np.corrcoef(*res)[0, 1], len(y) - 3
+        assert row[name][0] == pytest.approx(stats.linregress(*res).slope)
+        assert row[name][3] == pytest.approx(2 * stats.t.sf(abs(r) * np.sqrt(df / (1 - r * r)), df))
+        assert (row[name][1] > 0 or row[name][2] < 0) == (row[name][3] < .05)
+    out = run(M.plan, n=200, R=60, seed=2).shares()
+    assert out["full mediation"]["full mediation"] > .8 and out["no effects"]["full mediation"] < .05
+    assert out["direct effect of 0.1"]["full mediation"] > .5 and out["common cause of M and Y"]["full mediation"] > .5

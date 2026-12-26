@@ -1,0 +1,14 @@
+N = 300, direct effect 0.0: two classes chosen with 10 starts 0.968, with 50 0.968
+   2 classes: 50 starts better than 10 in 0.060, worse in 0.000; best known solution missed with 10 starts in 0.120, with 50 in 0.060
+   3 classes: 50 starts better than 10 in 0.003, worse in 0.005; best known solution missed with 10 starts in 0.048, with 50 in 0.050
+N = 300, direct effect 0.4: two classes chosen with 10 starts 0.953, with 50 0.960
+   2 classes: 50 starts better than 10 in 0.035, worse in 0.000; best known solution missed with 10 starts in 0.145, with 50 in 0.122
+   3 classes: 50 starts better than 10 in 0.010, worse in 0.003; best known solution missed with 10 starts in 0.055, with 50 in 0.048
+N = 300, best solution over both direct effects and all starts: two classes chosen 0.973
+N = 600, direct effect 0.0: two classes chosen with 10 starts 0.228, with 50 0.250
+   2 classes: 50 starts better than 10 in 0.075, worse in 0.000; best known solution missed with 10 starts in 0.087, with 50 in 0.013
+   3 classes: 50 starts better than 10 in 0.000, worse in 0.000; best known solution missed with 10 starts in 0.000, with 50 in 0.000
+N = 600, direct effect 0.4: two classes chosen with 10 starts 0.185, with 50 0.198
+   2 classes: 50 starts better than 10 in 0.045, worse in 0.000; best known solution missed with 10 starts in 0.250, with 50 in 0.215
+   3 classes: 50 starts better than 10 in 0.000, worse in 0.000; best known solution missed with 10 starts in 0.000, with 50 in 0.000
+N = 600, best solution over both direct effects and all starts: two classes chosen 0.253
