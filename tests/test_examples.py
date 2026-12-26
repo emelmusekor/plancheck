@@ -137,3 +137,20 @@ def test_tutorial_sweep_and_classrooms():
     for k in ignored:
         assert abs(means[k][0] - ignored[k][0]) < 1e-9                # same estimates, other standard errors
     assert means["high"][2] - means["high"][1] > ignored["high"][2] - ignored["high"][1]
+
+
+def test_mixture_with_direct_effects():
+    """The larger model fits at least as well, probabilities sum to one, and the test sees a strong relation."""
+    import numpy as np
+    import mixture_direct_effects as D
+    import mixture_regression as M
+    d = M.generate(np.random.default_rng(6), 300, M.TRUE, 0.2)
+    X, out, null = D.fits(d, seed=1, starts=3)
+    assert out[2][0] >= null[0] and np.allclose(out[3][1].sum(0), 1)
+    assert out[1][0] <= out[2][0] <= out[3][0] + 1e-6
+    assert stats_p(2 * (out[2][0] - null[0])) < 1e-3
+
+
+def stats_p(lr):
+    from scipy import stats
+    return stats.chi2.sf(lr, 1)

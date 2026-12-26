@@ -1,0 +1,45 @@
+name: simulate revised mixture plan
+on: workflow_dispatch
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: "1"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - run: pip install .
+      - run: set -o pipefail; python results/mixture_regression/check_direct_effects.py | tee check_direct_effects.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: check, path: check_direct_effects.txt}
+  main:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [300, 600, 1200]
+        direct: ["0.0", "0.2", "0.4"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - run: pip install .
+      - run: python examples/mixture_direct_effects.py --n ${{ matrix.n }} --R 1000 --direct ${{ matrix.direct }} --workers 4 --out out
+      - uses: actions/upload-artifact@v4
+        with: {name: "n${{ matrix.n }}_direct${{ matrix.direct }}", path: out}
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - run: pip install .
+      - run: python results/mixture_regression/which_classes_merge.py | tee which_classes_merge.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: merge, path: which_classes_merge.txt}
