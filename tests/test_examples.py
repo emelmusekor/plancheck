@@ -39,3 +39,15 @@ def test_toy_example():
     res = run(T.make_plan(direct=0.0), n=300, R=3, seed=20260613)
     assert set(res.shares()["structure"]) == set(T.ENDINGS)
     assert res.tabulate(lambda r: T.choose_k(r["bic"], 1))
+
+
+def test_subgroup_example():
+    import subgroup_claim as G
+    res = run(G.make_plan("A"), n=128, R=400, seed=1)
+    v = res.verdicts()
+    assert [f["scenario"] for f in v["false"]] == list(G.EFFECTS)[1:]
+    # the simulated rates agree with the rates computed without simulation
+    for s, sh in res.shares().items():
+        p = G.exact_rate("A", 128, *G.ALL[s])
+        assert abs(sh[G.TARGET] - p) < 4 * (max(p * (1 - p), 0.01) / 400) ** 0.5
+    assert G.exact_rate("B", 1024, 0.5, 0.0) > 0.98 and G.exact_rate("B", 64, 0.5, 0.0) < 1e-6

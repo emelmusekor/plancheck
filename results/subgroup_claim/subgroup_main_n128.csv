@@ -1,0 +1,11 @@
+plan,n,R,scenario,dL,dH,target_count,target_rate,mcse,exact,verdict,rej_interaction,rej_low,rej_high,ending: helps only the low group,"ending: helps both groups, the low group more","ending: helps the low group, high group unresolved",ending: no difference between the groups shown,ending: another pattern
+A,128,5000,only the low group,0.5,0.0,3874,0.7748,0.005907367603256123,0.774978663659222,not met,0.803,0.979,0.047,0.7748,0.0038,,0.197,0.0244
+A,128,5000,no effect,0.0,0.0,36,0.0072,0.0011956721958797903,0.007829235673456097,met,0.052,0.0534,0.0488,0.0072,0.0,,0.948,0.0448
+A,128,5000,same effect,0.5,0.5,34,0.0068,0.001162218568084334,0.007438657913549312,met,0.0456,0.9822,0.9788,0.0068,0.0154,,0.9544,0.0234
+A,128,5000,smaller effect in the high group,0.5,0.2,1845,0.369,0.00682406037487946,0.3568568965645639,not met,0.405,0.9796,0.3444,0.369,0.036,,0.595,0.0
+A,128,5000,only the high group,0.0,0.5,0,0.0,0.0,8.315502593289801e-07,met,0.799,0.0524,0.98,0.0,0.0,,0.201,0.799
+B,128,5000,only the low group,0.5,0.0,0,0.0,0.0,0.0,not met,0.803,0.979,0.047,0.0,0.0038,0.798,0.197,0.0012
+B,128,5000,no effect,0.0,0.0,0,0.0,0.0,0.0,met,0.052,0.0534,0.0488,0.0,0.0,0.0084,0.948,0.0436
+B,128,5000,same effect,0.5,0.5,0,0.0,0.0,0.0,met,0.0456,0.9822,0.9788,0.0,0.0154,0.0068,0.9544,0.0234
+B,128,5000,smaller effect in the high group,0.5,0.2,0,0.0,0.0,0.0,met,0.405,0.9796,0.3444,0.0,0.036,0.369,0.595,0.0
+B,128,5000,only the high group,0.0,0.5,0,0.0,0.0,0.0,met,0.799,0.0524,0.98,0.0,0.0,0.0,0.201,0.799

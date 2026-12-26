@@ -133,6 +133,7 @@ parameter is zero. A compound claim is usually false in more than one way; list 
 | `examples/quickstart.py` | normality pretest, then t or Mann-Whitney | seconds |
 | `examples/pretest_ttest.py` | Levene's test, then Student's or Welch's t; swept over the SD ratio | reproduces `second_chain_pretest.py` |
 | `examples/scale_plan.py` | parallel analysis, then regression on two subscale means; swept over a wording-factor loading | reproduces `scale_plan_sensitivity.py` |
+| `examples/subgroup_claim.py` | interaction test, then the effect in each group; the claim "helps only the low group" with four false scenarios | protocol in `criteria/`, output in `results/subgroup_claim/`; rates also computed without simulation |
 | `examples/toy_mixture.py` | Gaussian mixture with BIC, then logistic regression of the class split | needs scikit-learn; reproduces `plan_check_template.py` |
 
 All examples use simulated data only.

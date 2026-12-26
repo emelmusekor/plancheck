@@ -1,0 +1,43 @@
+{
+  "seed": 20261226,
+  "R": 5000,
+  "n": 512,
+  "workers": 1,
+  "scenarios": {
+    "true": "only the low group",
+    "false": [
+      "no effect",
+      "same effect",
+      "smaller effect in the high group",
+      "only the high group"
+    ]
+  },
+  "target": "helps only the low group",
+  "settings": {
+    "rule": "B",
+    "bound": 0.2,
+    "alpha": 0.05
+  },
+  "criteria": {
+    "rel_bias": 0.1,
+    "small_truth": 0.05,
+    "small_bias_sd": 0.1,
+    "coverage": [
+      0.91,
+      0.98
+    ],
+    "power": 0.8,
+    "alpha": 0.05,
+    "typeI_k": 2.0,
+    "plan_true": 0.8,
+    "plan_false": 0.05,
+    "band": 2.0
+  },
+  "python": "3.14.4",
+  "plancheck": "0.2.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "started": "2026-12-26T12:53:52+09:00",
+  "elapsed_seconds": 8.1
+}
