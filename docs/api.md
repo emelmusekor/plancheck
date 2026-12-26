@@ -8,16 +8,17 @@ Everything is imported from the top level: `from plancheck import Plan, Criteria
 |---|---|---|
 | `scenarios` | `{"true": str, "false": str or list of str}` | names of the scenario in which the target conclusion is true and of the one or more in which it is false |
 | `generate` | `generate(rng, n, scenario) -> data` | simulates one data set; `rng` is a `numpy.random.Generator`; `data` can be any object |
-| `analyses` | list of `f(data) -> dict` or `f(data, seed) -> dict` | run in order on every data set. A key that is an estimand name (a key of `truths`) maps to `(estimate, lower, upper, p)`; any other key is an *extra* kept unchanged (a number, a dict such as `{k: BIC}`, ...). An analysis with a `seed` parameter receives an integer seed derived from the replication's stream. |
+| `analyses` | list of `f(data) -> dict` or `f(data, seed) -> dict` | run in order on every data set. A key that is an estimand name (a key of `truths`) maps to `(estimate, lower, upper, p)`, where `lower` and `upper` are the limits of a 95% interval (its coverage is judged against `Criteria.coverage`; keep other intervals as extras); any other key is an *extra* kept unchanged (a number, a dict such as `{k: BIC}`, ...). An analysis with a `seed` parameter receives an integer seed derived from the replication's stream. |
 | `truths` | `truths(scenario) -> {estimand: float}` | true values; the keys are the estimand names |
 | `conclude` | `conclude(row) -> str` | the plan's rule for its ending in one data set; must return a member of `endings` (otherwise `ValueError`) |
 | `endings` | sequence of str | every possible ending, unique |
 | `target` | str | the ending the study hopes to report; must be in `endings` |
 | `settings` | dict | assumptions to store in the run record |
 
-`row`, as passed to `conclude`, is a dict: every estimand tuple, every extra, and `row["failed"]`, the names of the
-analyses that raised an exception in this data set. A failed analysis leaves its estimands at `(nan, nan, nan, nan)` and
-its extras absent (use `row.get(...)`). After `conclude`, `row["ending"]` holds the ending.
+`row`, as passed to `conclude`, is a dict: every estimand tuple, every extra, and `row["failed"]`, a list with one text
+`"name: error"` for every analysis that raised an exception in this data set. A failed analysis leaves its estimands at
+`(nan, nan, nan, nan)` and its extras absent (use `row.get(...)`). Check `row["failed"]` first: a comparison with NaN is
+False and raises no error, so the data set would otherwise get an ordinary ending. After `conclude`, `row["ending"]` holds the ending.
 
 Parametrized plans are written as a factory, `make_plan(**params) -> Plan`, fixing parameters with `functools.partial`.
 
@@ -65,7 +66,9 @@ each spawned `R` times; data from `default_rng(child)`; analysis seed `int(child
 
 Runs `plan_factory(**params)` for every combination of `param_grid` (`{name: [values]}`), each with the same seed and so
 the same random streams. `Sweep.results` is `[(params, Result)]`; `Sweep.table()` gives one dict per grid point (the
-parameters, the `verdicts()` fields except the list `false`, and `"<scenario>:<ending>"` shares); `Sweep.report()` / `str(sweep)`; `Sweep.to_csv(path)`. A complete example is `examples/tutorial_sweep.py`.
+parameters, the `verdicts()` fields except the list `false`, and `"<scenario>:<ending>"` shares); `Sweep.report()` / `str(sweep)` prints one line per grid point with the rate in the true
+scenario and the highest rate among the false ones; `Sweep.to_csv(path)` writes `table()`, and the parameters and run record of
+every grid point to `<path>_runinfo.json`. A complete example is `examples/tutorial_sweep.py`.
 
 ## Judging functions
 

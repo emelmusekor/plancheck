@@ -3,6 +3,7 @@ import csv
 import json
 import os
 import sys
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -81,6 +82,38 @@ def test_verdict_withheld_when_the_analysis_fails():
     assert run(Plan(**kw), n=5, R=40, seed=1, criteria=Criteria(max_failed=1)).verdicts()["verdict_false"] != "withheld"
 
 
+def _stops(d, limit):
+    if d[0] > limit:
+        raise RuntimeError("no\n convergence")
+    return {"m": (d.mean(), d.mean() - 1, d.mean() + 1, .5)}
+
+
+def _careless_plan(limit):
+    """conclude() does not look at row["failed"], so a data set without a result is counted as "no effect"."""
+    return Plan(scenarios={"true": "yes", "false": "no"}, generate=lambda rng, n, s: rng.normal(0, 1, n), analyses=[partial(_stops, limit=limit)],
+                truths=lambda s: {"m": 0.0}, conclude=lambda r: "effect" if r["m"][3] < .05 else "no effect",
+                endings=["effect", "no effect"], target="no effect")
+
+
+def test_failure_is_described_the_same_way_in_every_run(tmp_path):
+    """The name of a partial used to contain a memory address, so that two runs with one seed gave different files."""
+    texts = []
+    for name in ("a.csv", "b.csv"):
+        res = run(_careless_plan(1.5), n=5, R=60, seed=1)
+        res.to_csv(str(tmp_path / name))
+        texts.append(open(tmp_path / name, encoding="utf-8").read())
+    assert texts[0] == texts[1] and "0x" not in texts[0]
+    assert {f for r in res.rows["yes"] for f in r["failed"]} == {"_stops: RuntimeError: no convergence"}
+    assert "first error: _stops: RuntimeError: no convergence" in res.report()
+
+
+def test_warning_when_a_failed_data_set_counts_as_the_target():
+    res = run(_careless_plan(1.5), n=5, R=60, seed=1)
+    k = sum(bool(r["failed"]) for r in res.rows["yes"])
+    assert k and f"{k} of these data sets were counted as 'no effect'" in res.report()
+    assert "WARNING" not in run(_careless_plan(99), n=5, R=60, seed=1).report()
+
+
 def test_bad_plans_rejected():
     kw = dict(generate=P.generate, analyses=[P.student], truths=P.truths, conclude=P.conclude, endings=P.ENDINGS)
     with pytest.raises(ValueError):
@@ -157,3 +190,11 @@ def test_false_scenario_names_checked():
     for bad in ([], ["none", "none"], ["only a"], "only a"):
         with pytest.raises(ValueError):
             _shift_plan(bad)
+
+
+def test_sweep_csv_and_runinfo(tmp_path):
+    sw = sweep(P.make_plan, {"ratio": [1.0, 3.0]}, n=80, R=30, seed=4)
+    sw.to_csv(str(tmp_path / "sweep.csv"))
+    assert [float(r["ratio"]) for r in csv.DictReader(open(tmp_path / "sweep.csv", encoding="utf-8"))] == [1.0, 3.0]
+    info = json.load(open(tmp_path / "sweep_runinfo.json", encoding="utf-8"))
+    assert [d["parameters"] for d in info] == [{"ratio": 1.0}, {"ratio": 3.0}] and {d["seed"] for d in info} == {4}

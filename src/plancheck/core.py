@@ -18,6 +18,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
+from functools import partial
 from typing import Any, Callable, Mapping, Sequence
 
 import numpy as np
@@ -37,10 +38,12 @@ class Plan:
     generate   generate(rng, n, scenario) -> data (any object) for one replication
     analyses   list of functions analysis(data) or analysis(data, seed) -> dict.  An entry whose key is an estimand name
                (a key of truths()) must be a tuple (estimate, lower, upper, p).  Any other key is kept as is ("extra"),
-               for example the BIC of every class number, so that conclude() can apply the selection rule.
+               for example the BIC of every class number, so that conclude() can apply the selection rule.  lower and
+               upper are the limits of a 95% interval (their coverage is judged against Criteria.coverage).
     truths     truths(scenario) -> {estimand: true value}
-    conclude   conclude(row) -> one of endings.  row holds every estimand tuple, every extra, and row["failed"], the list
-               of analyses that raised an exception in this replication (their estimands are NaN, their extras missing).
+    conclude   conclude(row) -> one of endings.  row holds every estimand tuple, every extra, and row["failed"], one text
+               "name: error" for every analysis that raised an exception in this replication (its estimands are NaN, its
+               extras missing).  Check row["failed"] first: a comparison with NaN is False and raises no error.
     endings    every possible ending of the plan
     target     the ending the study hopes to report
     settings   optional dict of assumptions, stored in the run record
@@ -87,6 +90,14 @@ def _takes_seed(fn):
         return False
 
 
+def _describe(fn, error):
+    """'name: error' in one line, the same in every run (the repr of a partial would contain a memory address)."""
+    while isinstance(fn, partial):
+        fn = fn.func
+    text = " ".join(str(error).split())[:200]
+    return f"{getattr(fn, '__name__', type(fn).__name__)}: {type(error).__name__}" + (f": {text}" if text else "")
+
+
 def _one_replication(plan: Plan, seed_seq, scenario, n, estimands):
     rng = np.random.default_rng(seed_seq)
     data = plan.generate(rng, n, scenario)
@@ -95,8 +106,8 @@ def _one_replication(plan: Plan, seed_seq, scenario, n, estimands):
     for fn in plan.analyses:
         try:
             out = fn(data, seed=aseed) if _takes_seed(fn) else fn(data)
-        except Exception:                     # a failed fit is recorded, never silently skipped
-            row["failed"].append(getattr(fn, "__name__", repr(fn)))
+        except Exception as error:            # a failed fit is recorded, never silently skipped
+            row["failed"].append(_describe(fn, error))
             continue
         for k, v in out.items():
             if k in estimands:
@@ -206,10 +217,12 @@ class Result:
             out.append(d)
         return out
 
+    def _failed_rows(self, s):
+        return [r for r in self.rows[s] if r["failed"] or not all(np.isfinite(r[e]).all() for e in self.truths[s])]
+
     def failed_share(self):
         """{scenario: share of data sets in which an analysis raised an exception or an estimand is not finite}."""
-        return {s: float(np.mean([bool(r["failed"]) or not all(np.isfinite(r[e]).all() for e in self.truths[s]) for r in rows]))
-                for s, rows in self.rows.items()}
+        return {s: len(self._failed_rows(s)) / len(rows) for s, rows in self.rows.items()}
 
     def verdicts(self):
         """The plan-level criteria: the target ending must be frequent where it is true (>= plan_true) and rare where
@@ -273,6 +286,14 @@ class Result:
             if p > 0:
                 L.append(f"WARNING: an analysis failed or gave no finite result in {p:.3f} of the data sets of '{s}'"
                          + (" (verdict withheld)." if p > c.max_failed else "."))
+                bad = self._failed_rows(s)
+                first = next((r["failed"][0] for r in bad if r["failed"]), None)
+                if first:
+                    L.append(f"   first error: {first}")
+                k = sum(r["ending"] == self.plan.target for r in bad)
+                if k:
+                    L.append(f"   {k} of these data sets were counted as '{self.plan.target}'; if this is not intended, let conclude() "
+                             "check row['failed'] and non-finite values first.")
         L.append(f"A rate within {c.band:g} MCSE of a threshold is 'undetermined', not a pass or a fail.")
         return "\n".join(L)
 
@@ -356,9 +377,12 @@ class Sweep:
         return self.report()
 
     def to_csv(self, path):
+        """Write table() to CSV, and the parameters and run record of every grid point to <path without extension>_runinfo.json."""
         data = self.table()
         with open(path, "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(data[0])); w.writeheader(); w.writerows(data)
+        with open(os.path.splitext(path)[0] + "_runinfo.json", "w", encoding="utf-8") as fh:
+            json.dump([dict(parameters=params, **res.run_info) for params, res in self.results], fh, indent=2, default=str)
         return path
 
 

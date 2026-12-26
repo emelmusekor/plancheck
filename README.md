@@ -71,18 +71,27 @@ if __name__ == "__main__":
 |---|---|---|
 | 1 | The estimands and their true values in each scenario | `truths(scenario) -> {name: value}` |
 | 2 | The generating model (every number in it is an assumption; record its source) | `generate(rng, n, scenario) -> data` |
-| 3 | The planned analyses, exactly as you will run them on real data | `analyses=[f(data) -> {...}]`; an entry named like an estimand is `(estimate, lower, upper, p)`; any other entry (a BIC table, a pretest p value) is kept for step 5. An analysis that needs its own random seed takes a `seed` argument. |
+| 3 | The planned analyses, exactly as you will run them on real data | `analyses=[f(data) -> {...}]`; an entry named like an estimand is `(estimate, lower, upper, p)` with the limits of a **95%** interval; any other entry (a BIC table, a pretest p value) is kept for step 5. An analysis that needs its own random seed takes a `seed` argument. |
 | 4 | The criteria, written down and dated before the full run | `Criteria(...)` |
 | 5 | Every way the plan can end, the ending you hope to report, and the rule that picks the ending in one data set | `endings=[...]`, `target="..."`, `conclude(row) -> ending` |
 
 The scenarios are named once: `scenarios={"true": name, "false": name}`, where "true" is the scenario in which the
 target conclusion is right. If the conclusion can be false in several ways, give a list: `"false": [name1, name2, ...]`.
-Each false scenario is counted and judged on its own, and adding one does not change the data of the others. An analysis that raises an exception is recorded, not skipped: its estimands become NaN, its
-name is listed in `row["failed"]`, and `conclude` can return an ending such as "failed fit". A plan whose analysis does not
-run never reaches the target, and a target rate of 0 would look like a met criterion. If an analysis fails, or an estimand is
-not finite, in more than `max_failed` (.05) of the data sets of a scenario, its verdict is therefore **withheld**, and the report
-prints a warning. A result that is wrong but finite cannot be noticed by the package: compare your analysis function with
-established software on one data set, including unequal groups and missing values if the study may have them.
+Each false scenario is counted and judged on its own, and adding one at the end of the list does not change the data of the
+others. Look a scenario up in a dictionary, as the examples do: a function with `if s == "a": ... else: ...` accepts a misspelled
+name without a message and simulates the wrong scenario.
+
+An analysis that raises an exception is recorded, not skipped: its estimands become NaN, and `row["failed"]` holds its name and
+the error. Begin `conclude` with `if row["failed"]: return "failed fit"` if an analysis can fail. Without this line the data set
+gets an ordinary ending, because a comparison such as `p < .05` is simply False for NaN; the report warns if this ending is the
+target. NaN in an entry that is not an estimand is not noticed. To see the full traceback of an error, call your functions on
+one data set: `analysis(generate(np.random.default_rng(1), n, scenario))`.
+
+A plan whose analysis does not run never reaches the target, and a target rate of 0 would look like a met criterion. If an
+analysis fails, or an estimand is not finite, in more than `max_failed` (.05) of the data sets of a scenario, its verdict is
+therefore **withheld**, and the report prints a warning. A result that is wrong but finite cannot be noticed by the package:
+compare your analysis function with established software on one data set, including unequal groups and missing values if the
+study may have them.
 
 ## Reading the output
 
@@ -103,7 +112,8 @@ one of these verdicts:
 - **not met**: the rate is on the wrong side by more than 2 MCSE;
 - **withheld**: an analysis failed in too many data sets of this scenario (see above).
 
-For the verdict the MCSE uses max(p(1-p), thr(1-thr)) so that a rate of 0 or 1 does not get a zero MCSE.
+For the verdict the MCSE uses max(p(1-p), thr(1-thr)) so that a rate of 0 or 1 does not get a zero MCSE; the MCSE printed next
+to a rate, and `mcse_true` and `mcse_false` in `verdicts()`, are sqrt(p(1-p)/R).
 The plan tells a true from a false scenario only as far as their target rates differ. With several false scenarios the plan
 is acceptable only if every one of them is **met**; `p_false` is the highest of their rates.
 
@@ -113,7 +123,8 @@ picks: the check of that step alone); `res.to_csv(path)` writes one row per data
 settings, criteria, package versions, time) to `<path>_runinfo.json`.
 
 To see how the answer depends on one assumption, `sweep(make_plan, {"w": [0, .1, .2]}, n=..., R=..., seed=...)` runs
-`make_plan(w=...)` for every value with the same random streams.
+`make_plan(w=...)` for every value with the same random streams. Its report has one line per value: the rate where the
+conclusion is true and the highest rate among the false scenarios, with the name of that scenario if there are several.
 
 ## Reproducibility
 
