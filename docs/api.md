@@ -65,7 +65,7 @@ each spawned `R` times; data from `default_rng(child)`; analysis seed `int(child
 
 Runs `plan_factory(**params)` for every combination of `param_grid` (`{name: [values]}`), each with the same seed and so
 the same random streams. `Sweep.results` is `[(params, Result)]`; `Sweep.table()` gives one dict per grid point (the
-parameters, the `verdicts()` fields except the list `false`, and `"<scenario>:<ending>"` shares); `Sweep.report()`; `Sweep.to_csv(path)`.
+parameters, the `verdicts()` fields except the list `false`, and `"<scenario>:<ending>"` shares); `Sweep.report()` / `str(sweep)`; `Sweep.to_csv(path)`. A complete example is `examples/tutorial_sweep.py`.
 
 ## Judging functions
 

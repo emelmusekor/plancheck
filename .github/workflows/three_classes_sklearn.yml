@@ -1,0 +1,15 @@
+name: three classes, scikit-learn alone
+on: workflow_dispatch
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - run: pip install scikit-learn
+      - run: python results/mixture_regression/three_classes_sklearn.py

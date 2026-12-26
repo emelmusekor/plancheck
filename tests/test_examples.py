@@ -117,3 +117,23 @@ def test_mixture_example():
     for s in res[1].rows:
         for r1, r2 in zip(res[1].rows[s], res[2].rows[s]):
             assert r1["bic"] is r2["bic"] and (r1["ending"] == r2["ending"] or r2["ending"] == "one class")
+
+
+def test_tutorial_sweep_and_classrooms():
+    import numpy as np
+    import tutorial_classrooms as C
+    import tutorial_listing as L
+    import tutorial_sweep as W
+    text = str(sweep(W.plan_for, {"high": [.2, .5]}, n=64, R=20, seed=1))
+    assert text.count("high = ") == 2 and "Result(" not in text
+    # without variance between classrooms the generator gives the cells of the listing; with it, classrooms differ
+    cells = C.generate(np.random.default_rng(1), 1600, "smaller")
+    assert [len(c) for c in cells] == [1600] * 4
+    assert np.allclose([c.mean() for c in cells], [0, .5, 0, .2], atol=.2)
+    assert np.var(cells[0].reshape(-1, C.SIZE).mean(1)) > .1 / 2
+    both = (cells[0].reshape(-1, C.SIZE).mean(1), cells[2].reshape(-1, C.SIZE).mean(1))
+    assert np.corrcoef(*both)[0, 1] > .3                              # the two groups of a classroom share its deviation
+    means, ignored = C.model_classrooms(cells), L.model(cells)
+    for k in ignored:
+        assert abs(means[k][0] - ignored[k][0]) < 1e-9                # same estimates, other standard errors
+    assert means["high"][2] - means["high"][1] > ignored["high"][2] - ignored["high"][1]

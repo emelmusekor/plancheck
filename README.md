@@ -22,7 +22,7 @@ and uses the same judging rules.
 
 ```
 pip install https://github.com/emelmusekor/plancheck/releases/download/v0.3.0/plancheck-0.3.0-py3-none-any.whl
-pip install "plancheck[mixture] @ https://github.com/emelmusekor/plancheck/releases/download/v0.3.0/plancheck-0.3.0-py3-none-any.whl"   # adds scikit-learn, used by the mixture example
+pip install "plancheck[mixture] @ https://github.com/emelmusekor/plancheck/releases/download/v0.3.0/plancheck-0.3.0-py3-none-any.whl"   # adds scikit-learn, used by `examples/toy_mixture.py`
 ```
 
 Python 3.10 or later; numpy and scipy. Not on PyPI.
@@ -139,14 +139,17 @@ parameter is zero. A compound claim is usually false in more than one way; list 
 
 | File | Plan | Notes |
 |---|---|---|
-| `examples/tutorial_listing.py` | interaction test, then the effect in each group; five false scenarios | the program printed in the tutorial; about 15 seconds |
+| `examples/tutorial_listing.py` | interaction test, then the effect in each group; five false scenarios | the program printed in the tutorial; less than a minute |
 | `examples/tutorial_plan_b.py` | the same with an equivalence rule for "no effect in the high group" | plan B of the tutorial |
+| `examples/tutorial_sweep.py` | plan A for several effects in the high group | how to use `sweep()` |
+| `examples/tutorial_classrooms.py` | plan A with students in classrooms, analyzed with and without them | why flags for coverage and Type I error have to be resolved first; output in `results/classrooms/` |
 | `examples/quickstart.py` | normality pretest, then t or Mann-Whitney | seconds |
 | `examples/pretest_ttest.py` | Levene's test, then Student's or Welch's t; swept over the SD ratio | same decisions as `second_chain_pretest.py` of the archive on the same data; `results/two_stage/` was made with a faster vectorized script |
 | `examples/scale_plan.py` | parallel analysis, then regression on two subscale means; swept over a wording-factor loading | reproduces `scale_plan_sensitivity.py` of the archive |
 | `examples/subgroup_claim.py` | interaction test, then the effect in each group; the claim "helps only the low group" with four false scenarios | protocol in `criteria/`, output in `results/subgroup_claim/`; rates also computed without simulation |
 | `examples/subgroup_added.py` | the same plans with a harmful effect in the high group | added after the results of the protocol were known; output in `results/subgroup_added/` |
 | `examples/rochon_check.py` | Shapiro-Wilk pretest, then t or Mann-Whitney | 15 published rates (Rochon et al., 2012) recomputed; output in `results/rochon_check/` |
+| `examples/mixture_regression.py` | Gaussian mixture with BIC, then logistic regression of the classes; three false scenarios, two rules | protocol in `criteria/`, output in `results/mixture_regression/`; run on GitHub with `.github/workflows/simulate_mixture.yml` |
 | `examples/toy_mixture.py` | Gaussian mixture with BIC, then logistic regression of the class split | needs scikit-learn; reproduces `plan_check_template.py` of the archive |
 
 All examples use simulated data only.
