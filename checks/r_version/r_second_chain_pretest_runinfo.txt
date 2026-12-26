@@ -1,0 +1,2 @@
+R=50000 seed=20261206 (row k uses set.seed(seed + k), k = 1..8) elapsed_seconds=87.3
+R version 4.6.2 (2026-10-29 ucrt)

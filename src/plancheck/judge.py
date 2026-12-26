@@ -27,6 +27,8 @@ class Criteria:
       plan_true     the target ending must be reached in at least this share where it is true
       plan_false    ... and in at most this share where it is false
       band          a rate within band * MCSE of its threshold is 'undetermined' (template: 2)
+      max_failed    a scenario in which a larger share of the data sets has a failed analysis (an exception, or an estimand
+                    that is not finite) gets no verdict: 'withheld'
     """
     rel_bias: float = 0.10
     small_truth: float = 0.05
@@ -38,6 +40,7 @@ class Criteria:
     plan_true: float = 0.80
     plan_false: float = 0.05
     band: float = 2.0
+    max_failed: float = 0.05
 
     def as_dict(self):
         return asdict(self)

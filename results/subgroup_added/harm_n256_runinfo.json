@@ -1,0 +1,48 @@
+{
+  "seed": 20261228,
+  "R": 5000,
+  "n": 256,
+  "workers": 1,
+  "scenarios": {
+    "true": "only the low group",
+    "false": [
+      "dH = -0.05",
+      "dH = -0.10",
+      "dH = -0.15",
+      "dH = -0.20",
+      "dH = -0.25",
+      "dH = -0.30",
+      "dH = -0.40",
+      "dH = -0.50"
+    ]
+  },
+  "target": "helps only the low group",
+  "settings": {
+    "rule": "B",
+    "bound": 0.2,
+    "alpha": 0.05
+  },
+  "criteria": {
+    "rel_bias": 0.1,
+    "small_truth": 0.05,
+    "small_bias_sd": 0.1,
+    "coverage": [
+      0.91,
+      0.98
+    ],
+    "power": 0.8,
+    "alpha": 0.05,
+    "typeI_k": 2.0,
+    "plan_true": 0.8,
+    "plan_false": 0.05,
+    "band": 2.0,
+    "max_failed": 0.05
+  },
+  "python": "3.14.4",
+  "plancheck": "0.3.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "started": "2026-12-26T13:25:47+09:00",
+  "elapsed_seconds": 28.71
+}

@@ -41,6 +41,53 @@ def test_toy_example():
     assert res.tabulate(lambda r: T.choose_k(r["bic"], 1))
 
 
+def test_listing_agrees_with_least_squares():
+    """The analysis printed in the tutorial, with unequal cells and missing scores, against an ordinary regression."""
+    import numpy as np
+    import tutorial_listing as L
+    rng = np.random.default_rng(4)
+    size, mean = [40, 25, 11, 60], [0, .5, 0, .2]
+    cells = [rng.normal(m, 1, n) for m, n in zip(mean, size)]
+    cells[1][3] = np.nan
+    y, high, prog = np.concatenate(cells), np.repeat([0, 0, 1, 1], size), np.repeat([0, 1, 0, 1], size)
+    ok = np.isfinite(y)
+    X = np.column_stack([np.ones(len(y)), high, prog, (1 - high) * prog])[ok]     # last column: low minus high effect
+    b, rss = np.linalg.lstsq(X, y[ok], rcond=None)[:2]
+    df = ok.sum() - 4
+    half = L.stats.t.ppf(.975, df) * np.sqrt(rss[0] / df * np.diag(np.linalg.inv(X.T @ X)))
+    out = L.model(cells)
+    assert np.allclose([out["high"][0], out["interaction"][0], out["low"][0]], [b[2], b[3], b[2] + b[3]])
+    assert np.allclose([out[k][2] - out[k][0] for k in ("high", "interaction")], half[2:])
+
+
+def test_printed_plans_agree_with_the_protocol_example():
+    """The two plans printed in the tutorial and those of subgroup_claim.py reach the target in the same data sets."""
+    import numpy as np
+    import subgroup_claim as G
+    import tutorial_listing as L
+    import tutorial_plan_b as B
+    rng, hits = np.random.default_rng(8), [0, 0]
+    for i in range(400):
+        cells = rng.normal(0, 1, (4, 500)) + np.array([0, .5, 0, (0, .2, -.2, .5)[i % 4]])[:, None]
+        printed, protocol = L.model(list(cells)), G.cell_means_model(cells)
+        for k, (mine, theirs) in enumerate(((L.conclude, G.conclude_a), (B.conclude_b, G.conclude_b))):
+            a = mine(printed) == L.plan.target
+            assert a == (theirs(protocol) == G.TARGET)
+            hits[k] += a
+    assert min(hits) > 10
+
+
+def test_rochon_u_test_agrees_with_scipy():
+    import numpy as np
+    from scipy import stats
+    import rochon_check as K
+    rng = np.random.default_rng(3)
+    for n in (10, 30, 50):
+        for _ in range(10):
+            x, y = rng.normal(0, 1, n), rng.normal(.5, 1, n)
+            assert abs(K.u_test(x, y) - stats.mannwhitneyu(x, y, method="exact" if n < 50 else "asymptotic").pvalue) < 1e-12
+
+
 def test_subgroup_example():
     import subgroup_claim as G
     res = run(G.make_plan("A"), n=128, R=400, seed=1)

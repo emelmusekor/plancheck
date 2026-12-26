@@ -1,0 +1,2 @@
+exponential 1 vs 2, n=30: U-only power, paper Table 4 0.612; here (R=100000, MCSE ~0.0016): {'exact': 0.615, 'asymptotic+cc': 0.6092, 'asymptotic, no cc': 0.615}
+exponential 1 vs 2, n=50: U-only power, paper Table 4 0.835; here (R=100000, MCSE ~0.0016): {'exact': 0.8347, 'asymptotic+cc': 0.8347, 'asymptotic, no cc': 0.8347}

@@ -1,4 +1,4 @@
-# plancheck API reference (version 0.2.0)
+# plancheck API reference (version 0.3.0)
 
 Everything is imported from the top level: `from plancheck import Plan, Criteria, run, sweep, Result, Sweep, judge, verdict, mcse_rate`.
 
@@ -37,6 +37,7 @@ Frozen dataclass; defaults are those of the template.
 | `plan_true` | .80 | target share where it is true must be >= plan_true |
 | `plan_false` | .05 | target share where it is false must be <= plan_false |
 | `band` | 2.0 | width, in MCSE, of the 'undetermined' band of the plan-level verdicts |
+| `max_failed` | .05 | a scenario with failed analyses in a larger share of its data sets gets the verdict 'withheld' |
 
 ## `run(plan, n, R, seed, workers=1, criteria=Criteria()) -> Result`
 
@@ -55,6 +56,7 @@ each spawned `R` times; data from `default_rng(child)`; analysis seed `int(child
 | `shares()` | `{scenario: {ending: share}}` (denominator R) |
 | `plan_table()` | list of dicts, one per ending: `ending, is_target, share_<scenario>, mcse_<scenario>` |
 | `verdicts()` | dict: `target, p_true, mcse_true, verdict_true, p_false, mcse_false, verdict_false, false_scenario, false, acceptable`; `false` lists `scenario, p, mcse, verdict` for every false scenario, the four fields before it repeat the one with the highest rate, and `acceptable` needs all 'met' |
+| `failed_share()` | `{scenario: share of data sets in which an analysis raised an exception or an estimand is not finite}` |
 | `tabulate(fn)` | `{scenario: {value: (share, mcse)}}` of `fn(row)` |
 | `report()` / `str(result)` | the printed tables |
 | `to_csv(path, table="replications")` | writes `"replications"` (one row per data set: estimates, scalar extras, dict extras flattened as `name_key`, failed analyses, ending), `"estimands"` or `"plan"`; and `<path>_runinfo.json` |
@@ -86,3 +88,4 @@ on random inputs. The differences are:
    in; compute them with `Result.tabulate` (see `examples/toy_mixture.py`).
 5. The template judges the estimands named in the true scenario's `truths`; plancheck judges each scenario's own keys.
 6. The template has one false scenario; plancheck takes one or more. With one, the random streams and results are the same.
+7. plancheck withholds the verdict of a scenario in which too many analyses failed (since 0.3.0).

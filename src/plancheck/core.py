@@ -108,7 +108,7 @@ def _one_replication(plan: Plan, seed_seq, scenario, n, estimands):
         row.setdefault(e, NAN4)
     ending = plan.conclude(row)
     if ending not in plan.endings:
-        raise ValueError(f"conclude() returned {ending!r}, which is not in endings")
+        raise ValueError(f"conclude() returned {ending!r}, which is not in endings; add it to the endings of the plan")
     row["ending"] = ending
     return row
 
@@ -206,18 +206,25 @@ class Result:
             out.append(d)
         return out
 
+    def failed_share(self):
+        """{scenario: share of data sets in which an analysis raised an exception or an estimand is not finite}."""
+        return {s: float(np.mean([bool(r["failed"]) or not all(np.isfinite(r[e]).all() for e in self.truths[s]) for r in rows]))
+                for s, rows in self.rows.items()}
+
     def verdicts(self):
         """The plan-level criteria: the target ending must be frequent where it is true (>= plan_true) and rare where
         it is false (<= plan_false); each side 'met', 'undetermined' or 'not met'.  "false" lists every false scenario;
-        p_false, mcse_false and verdict_false repeat the one with the highest rate, named in false_scenario."""
-        sh, c = self.shares(), self.criteria
+        p_false, mcse_false and verdict_false repeat the one with the highest rate, named in false_scenario.
+        A scenario with failed analyses in more than max_failed of its data sets is 'withheld': a plan whose analysis
+        does not run never reaches the target, and its rate of 0 says nothing about the plan."""
+        sh, c, bad = self.shares(), self.criteria, self.failed_share()
         pt = sh[self.plan.scenarios["true"]][self.plan.target]
-        vt = verdict(pt, c.plan_true, self.R, "min", c.band)
+        vt = "withheld" if bad[self.plan.scenarios["true"]] > c.max_failed else verdict(pt, c.plan_true, self.R, "min", c.band)
         false = []
         for s in self.plan.false_scenarios:
             p = sh[s][self.plan.target]
             false.append(dict(scenario=s, p=p, mcse=float(np.sqrt(p * (1 - p) / self.R)),
-                              verdict=verdict(p, c.plan_false, self.R, "max", c.band)))
+                              verdict="withheld" if bad[s] > c.max_failed else verdict(p, c.plan_false, self.R, "max", c.band)))
         worst = max(false, key=lambda d: d["p"])
         return dict(target=self.plan.target, p_true=pt, mcse_true=float(np.sqrt(pt * (1 - pt) / self.R)), verdict_true=vt,
                     p_false=worst["p"], mcse_false=worst["mcse"], verdict_false=worst["verdict"],
@@ -262,6 +269,10 @@ class Result:
                  f"(>= {c.plan_true}: {v['verdict_true']}) and in "
                  + ", ".join(f"{d['p']:.3f} where it is false" + (f" by '{d['scenario']}'" if len(v["false"]) > 1 else "")
                              + f" (<= {c.plan_false}: {d['verdict']})" for d in v["false"]) + ".")
+        for s, p in self.failed_share().items():
+            if p > 0:
+                L.append(f"WARNING: an analysis failed or gave no finite result in {p:.3f} of the data sets of '{s}'"
+                         + (" (verdict withheld)." if p > c.max_failed else "."))
         L.append(f"A rate within {c.band:g} MCSE of a threshold is 'undetermined', not a pass or a fail.")
         return "\n".join(L)
 

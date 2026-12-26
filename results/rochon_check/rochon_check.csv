@@ -1,0 +1,16 @@
+id,strategy,distribution,n,rate,published,plancheck,mcse,agree_primary,agree_secondary,R,seed
+R1,I,exponential,20,type I,0.05,0.05345,0.00159,False,True,20000,20261229
+R2,I,uniform,20,type I,0.05,0.048,0.00151,True,True,20000,20261230
+R3,I,normal,20,type I,0.051,0.05165,0.00156,True,True,20000,20261231
+R4,I,exponential,10,power,0.254,0.26485,0.00312,False,False,20000,20261232
+R5,I,exponential,30,power,0.61,0.61795,0.00344,False,False,20000,20261233
+R6,I,exponential,50,power,0.835,0.83545,0.00262,True,True,20000,20261234
+R7,I,uniform,10,power,0.292,0.3002,0.00324,False,False,20000,20261235
+R8,I,uniform,30,power,0.714,0.72075,0.00317,False,True,20000,20261236
+R9,I,uniform,50,power,0.894,0.89455,0.00217,True,True,20000,20261237
+R10,I,normal,10,power,0.245,0.2426,0.00303,True,True,20000,20261238
+R11,I,normal,30,power,0.625,0.62795,0.00342,True,True,20000,20261239
+R12,I,normal,50,power,0.842,0.84175,0.00258,True,True,20000,20261240
+R13,II,exponential,20,power,0.454,0.45375,0.00352,True,True,20000,20261241
+R14,II,uniform,20,power,0.542,0.5456,0.00352,True,True,20000,20261242
+R15,II,normal,20,power,0.459,0.45975,0.00352,True,True,20000,20261243

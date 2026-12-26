@@ -1,0 +1,18 @@
+paper,id,source,condition,published,reproduced,mcse,ci_lo,ci_hi,agree_primary,agree_secondary,R
+Rochon2012,R1,Table 3,"Strategy I, exp0, n=20, alpha_pre=.05",0.05,0.0505,0.0015,0.0475,0.0535,yes,yes,20000
+Rochon2012,R2,Table 3,"Strategy I, unif0, n=20, alpha_pre=.05",0.05,0.05,0.0015,0.047,0.053,yes,yes,20000
+Rochon2012,R3,Table 3,"Strategy I, norm0, n=20, alpha_pre=.05",0.051,0.0478,0.0015,0.0448,0.0508,no,yes,20000
+Rochon2012,R4,Table 4,"Strategy I, exp, n=10, alpha_pre=.05",0.254,0.2532,0.0031,0.2472,0.2592,yes,yes,20000
+Rochon2012,R5,Table 4,"Strategy I, exp, n=30, alpha_pre=.05",0.61,0.6173,0.0034,0.6106,0.624,no,yes,20000
+Rochon2012,R6,Table 4,"Strategy I, exp, n=50, alpha_pre=.05",0.835,0.8282,0.0027,0.8229,0.8334,no,no,20000
+Rochon2012,R7,Table 4,"Strategy I, unif, n=10, alpha_pre=.05",0.292,0.2892,0.0032,0.2829,0.2955,yes,yes,20000
+Rochon2012,R8,Table 4,"Strategy I, unif, n=30, alpha_pre=.05",0.714,0.717,0.0032,0.7108,0.7233,yes,yes,20000
+Rochon2012,R9,Table 4,"Strategy I, unif, n=50, alpha_pre=.05",0.894,0.8966,0.0022,0.8924,0.9009,yes,yes,20000
+Rochon2012,R10,Table 4,"Strategy I, norm, n=10, alpha_pre=.05",0.245,0.2481,0.0031,0.2421,0.2541,yes,yes,20000
+Rochon2012,R11,Table 4,"Strategy I, norm, n=30, alpha_pre=.05",0.625,0.6258,0.0034,0.619,0.6325,yes,yes,20000
+Rochon2012,R12,Table 4,"Strategy I, norm, n=50, alpha_pre=.05",0.842,0.8441,0.0026,0.8391,0.8492,yes,yes,20000
+Rochon2012,R13,Table 4,"Strategy II, exp, n=20, alpha_pre=.05",0.454,0.4555,0.0035,0.4485,0.4624,yes,yes,20000
+Rochon2012,R14,Table 4,"Strategy II, unif, n=20, alpha_pre=.05",0.542,0.5424,0.0035,0.5355,0.5494,yes,yes,20000
+Rochon2012,R15,Table 4,"Strategy II, norm, n=20, alpha_pre=.05",0.459,0.4617,0.0035,0.4548,0.4686,yes,yes,20000
+Nylund2007,N1,"Table 7 (LCA categorical, BIC)","8simple_equal, n=200",1.0,0.9942,0.0022,0.9899,0.9985,no,yes,1200
+Nylund2007,N2,"Table 7 (LCA categorical, BIC)","8simple_unequal, n=500",0.27,0.4142,0.0142,0.3863,0.442,no,no,1200

@@ -1,0 +1,7 @@
+distribution,n,published,streams,seed,R,rate,mcse
+exponential,10,.254,one,11,200000,.25790,.00098
+exponential,10,.254,per data set,12,200000,.25716,.00098
+exponential,30,.610,one,15,100000,.61544,.00154
+exponential,30,.610,one,16,100000,.61834,.00154
+uniform,10,.292,per data set,13,200000,.29251,.00102
+uniform,30,.714,one,17,100000,.71836,.00142

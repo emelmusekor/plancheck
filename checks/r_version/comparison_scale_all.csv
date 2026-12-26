@@ -1,0 +1,121 @@
+"w","scenario","rate","R_value","Py_value","diff","se_diff","within_2se"
+"0.0","two_traits","share:one dimension",0.003,0.003,0,0.00244581274835176,TRUE
+"0.0","two_traits","share:two dimensions, B significant",0.984,0.978,0.00600000000000001,0.0061055712263473,TRUE
+"0.0","two_traits","share:two dimensions, B not significant",0.013,0.019,-0.006,0.00561141693336006,TRUE
+"0.0","two_traits","share:three or more dimensions",0,0,0,0,TRUE
+"0.0","two_traits","share:failed fit",0,0,0,0,TRUE
+"0.0","two_traits","pa_0",0,0,0,0,TRUE
+"0.0","two_traits","pa_1",0.003,0.003,0,0.00244581274835176,TRUE
+"0.0","two_traits","pa_2",0.997,0.997,0,0.00244581274835176,TRUE
+"0.0","two_traits","pa_3plus",0,0,0,0,TRUE
+"0.0","two_traits","step2_alone_reject",0.987,0.981,0.00600000000000001,0.00561141693336006,TRUE
+"0.0","one_trait","share:one dimension",1,1,0,0,TRUE
+"0.0","one_trait","share:two dimensions, B significant",0,0,0,0,TRUE
+"0.0","one_trait","share:two dimensions, B not significant",0,0,0,0,TRUE
+"0.0","one_trait","share:three or more dimensions",0,0,0,0,TRUE
+"0.0","one_trait","share:failed fit",0,0,0,0,TRUE
+"0.0","one_trait","pa_0",0,0,0,0,TRUE
+"0.0","one_trait","pa_1",1,1,0,0,TRUE
+"0.0","one_trait","pa_2",0,0,0,0,TRUE
+"0.0","one_trait","pa_3plus",0,0,0,0,TRUE
+"0.0","one_trait","step2_alone_reject",0.384,0.356,0.028,0.0215916650585359,TRUE
+"0.1","two_traits","share:one dimension",0.003,0.002,0.001,0.00223327114341273,TRUE
+"0.1","two_traits","share:two dimensions, B significant",0.983,0.979,0.004,0.0061055712263473,TRUE
+"0.1","two_traits","share:two dimensions, B not significant",0.014,0.019,-0.005,0.00569697288039885,TRUE
+"0.1","two_traits","share:three or more dimensions",0,0,0,0,TRUE
+"0.1","two_traits","share:failed fit",0,0,0,0,TRUE
+"0.1","two_traits","pa_0",0,0,0,0,TRUE
+"0.1","two_traits","pa_1",0.003,0.002,0.001,0.00223327114341273,TRUE
+"0.1","two_traits","pa_2",0.997,0.998,-0.001,0.00223327114341271,TRUE
+"0.1","two_traits","pa_3plus",0,0,0,0,TRUE
+"0.1","two_traits","step2_alone_reject",0.986,0.981,0.005,0.00569697288039885,TRUE
+"0.1","one_trait","share:one dimension",1,1,0,0,TRUE
+"0.1","one_trait","share:two dimensions, B significant",0,0,0,0,TRUE
+"0.1","one_trait","share:two dimensions, B not significant",0,0,0,0,TRUE
+"0.1","one_trait","share:three or more dimensions",0,0,0,0,TRUE
+"0.1","one_trait","share:failed fit",0,0,0,0,TRUE
+"0.1","one_trait","pa_0",0,0,0,0,TRUE
+"0.1","one_trait","pa_1",1,1,0,0,TRUE
+"0.1","one_trait","pa_2",0,0,0,0,TRUE
+"0.1","one_trait","pa_3plus",0,0,0,0,TRUE
+"0.1","one_trait","step2_alone_reject",0.368,0.341,0.027,0.0213929778198361,TRUE
+"0.2","two_traits","share:one dimension",0,0,0,0,TRUE
+"0.2","two_traits","share:two dimensions, B significant",0.984,0.975,0.00900000000000001,0.00633715235732896,TRUE
+"0.2","two_traits","share:two dimensions, B not significant",0.016,0.025,-0.009,0.00633715235732896,TRUE
+"0.2","two_traits","share:three or more dimensions",0,0,0,0,TRUE
+"0.2","two_traits","share:failed fit",0,0,0,0,TRUE
+"0.2","two_traits","pa_0",0,0,0,0,TRUE
+"0.2","two_traits","pa_1",0,0,0,0,TRUE
+"0.2","two_traits","pa_2",1,1,0,0,TRUE
+"0.2","two_traits","pa_3plus",0,0,0,0,TRUE
+"0.2","two_traits","step2_alone_reject",0.984,0.975,0.00900000000000001,0.00633715235732896,TRUE
+"0.2","one_trait","share:one dimension",1,1,0,0,TRUE
+"0.2","one_trait","share:two dimensions, B significant",0,0,0,0,TRUE
+"0.2","one_trait","share:two dimensions, B not significant",0,0,0,0,TRUE
+"0.2","one_trait","share:three or more dimensions",0,0,0,0,TRUE
+"0.2","one_trait","share:failed fit",0,0,0,0,TRUE
+"0.2","one_trait","pa_0",0,0,0,0,TRUE
+"0.2","one_trait","pa_1",1,1,0,0,TRUE
+"0.2","one_trait","pa_2",0,0,0,0,TRUE
+"0.2","one_trait","pa_3plus",0,0,0,0,TRUE
+"0.2","one_trait","step2_alone_reject",0.334,0.32,0.014,0.0209795614825477,TRUE
+"0.3","two_traits","share:one dimension",0,0,0,0,TRUE
+"0.3","two_traits","share:two dimensions, B significant",0.978,0.969,0.00900000000000001,0.00718300076569674,TRUE
+"0.3","two_traits","share:two dimensions, B not significant",0.022,0.031,-0.009,0.00718300076569674,TRUE
+"0.3","two_traits","share:three or more dimensions",0,0,0,0,TRUE
+"0.3","two_traits","share:failed fit",0,0,0,0,TRUE
+"0.3","two_traits","pa_0",0,0,0,0,TRUE
+"0.3","two_traits","pa_1",0,0,0,0,TRUE
+"0.3","two_traits","pa_2",1,1,0,0,TRUE
+"0.3","two_traits","pa_3plus",0,0,0,0,TRUE
+"0.3","two_traits","step2_alone_reject",0.978,0.969,0.00900000000000001,0.00718300076569674,TRUE
+"0.3","one_trait","share:one dimension",1,1,0,0,TRUE
+"0.3","one_trait","share:two dimensions, B significant",0,0,0,0,TRUE
+"0.3","one_trait","share:two dimensions, B not significant",0,0,0,0,TRUE
+"0.3","one_trait","share:three or more dimensions",0,0,0,0,TRUE
+"0.3","one_trait","share:failed fit",0,0,0,0,TRUE
+"0.3","one_trait","pa_0",0,0,0,0,TRUE
+"0.3","one_trait","pa_1",1,1,0,0,TRUE
+"0.3","one_trait","pa_2",0,0,0,0,TRUE
+"0.3","one_trait","pa_3plus",0,0,0,0,TRUE
+"0.3","one_trait","step2_alone_reject",0.312,0.304,0.00800000000000001,0.0206463556106156,TRUE
+"0.4","two_traits","share:one dimension",0,0,0,0,TRUE
+"0.4","two_traits","share:two dimensions, B significant",0.97,0.954,0.016,0.00855055553750749,TRUE
+"0.4","two_traits","share:two dimensions, B not significant",0.03,0.046,-0.016,0.00855055553750749,TRUE
+"0.4","two_traits","share:three or more dimensions",0,0,0,0,TRUE
+"0.4","two_traits","share:failed fit",0,0,0,0,TRUE
+"0.4","two_traits","pa_0",0,0,0,0,TRUE
+"0.4","two_traits","pa_1",0,0,0,0,TRUE
+"0.4","two_traits","pa_2",1,1,0,0,TRUE
+"0.4","two_traits","pa_3plus",0,0,0,0,TRUE
+"0.4","two_traits","step2_alone_reject",0.97,0.954,0.016,0.00855055553750749,TRUE
+"0.4","one_trait","share:one dimension",1,1,0,0,TRUE
+"0.4","one_trait","share:two dimensions, B significant",0,0,0,0,TRUE
+"0.4","one_trait","share:two dimensions, B not significant",0,0,0,0,TRUE
+"0.4","one_trait","share:three or more dimensions",0,0,0,0,TRUE
+"0.4","one_trait","share:failed fit",0,0,0,0,TRUE
+"0.4","one_trait","pa_0",0,0,0,0,TRUE
+"0.4","one_trait","pa_1",1,1,0,0,TRUE
+"0.4","one_trait","pa_2",0,0,0,0,TRUE
+"0.4","one_trait","pa_3plus",0,0,0,0,TRUE
+"0.4","one_trait","step2_alone_reject",0.27,0.266,0.004,0.0198078772209442,TRUE
+"0.5","two_traits","share:one dimension",0,0,0,0,TRUE
+"0.5","two_traits","share:two dimensions, B significant",0.953,0.938,0.015,0.0101518224964782,TRUE
+"0.5","two_traits","share:two dimensions, B not significant",0.047,0.062,-0.015,0.0101518224964782,TRUE
+"0.5","two_traits","share:three or more dimensions",0,0,0,0,TRUE
+"0.5","two_traits","share:failed fit",0,0,0,0,TRUE
+"0.5","two_traits","pa_0",0,0,0,0,TRUE
+"0.5","two_traits","pa_1",0,0,0,0,TRUE
+"0.5","two_traits","pa_2",1,1,0,0,TRUE
+"0.5","two_traits","pa_3plus",0,0,0,0,TRUE
+"0.5","two_traits","step2_alone_reject",0.953,0.938,0.015,0.0101518224964782,TRUE
+"0.5","one_trait","share:one dimension",1,1,0,0,TRUE
+"0.5","one_trait","share:two dimensions, B significant",0,0,0,0,TRUE
+"0.5","one_trait","share:two dimensions, B not significant",0,0,0,0,TRUE
+"0.5","one_trait","share:three or more dimensions",0,0,0,0,TRUE
+"0.5","one_trait","share:failed fit",0,0,0,0,TRUE
+"0.5","one_trait","pa_0",0,0,0,0,TRUE
+"0.5","one_trait","pa_1",1,1,0,0,TRUE
+"0.5","one_trait","pa_2",0,0,0,0,TRUE
+"0.5","one_trait","pa_3plus",0,0,0,0,TRUE
+"0.5","one_trait","step2_alone_reject",0.228,0.229,-0.001,0.0187769939021133,TRUE

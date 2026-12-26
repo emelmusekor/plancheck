@@ -65,6 +65,22 @@ def test_failed_analysis_recorded():
     assert res.shares()["difference"]["failed fit"] == len(failed) / 200
 
 
+def test_verdict_withheld_when_the_analysis_fails():
+    """A plan whose analysis gives no result never reaches the target; this must not be read as a met criterion."""
+    from plancheck import Criteria
+
+    def analysis(d):
+        return {"m": (float("nan"),) * 4}
+    kw = dict(scenarios={"true": "yes", "false": "no"}, generate=lambda rng, n, s: rng.normal(0, 1, n), analyses=[analysis],
+              truths=lambda s: {"m": 1.0 if s == "yes" else 0.0}, conclude=lambda r: "effect" if r["m"][3] < .05 else "none",
+              endings=["effect", "none"], target="effect")
+    res = run(Plan(**kw), n=5, R=40, seed=1)
+    v = res.verdicts()
+    assert v["p_false"] == 0 and v["verdict_false"] == v["verdict_true"] == "withheld" and not v["acceptable"]
+    assert "WARNING" in res.report() and res.failed_share() == {"yes": 1.0, "no": 1.0}
+    assert run(Plan(**kw), n=5, R=40, seed=1, criteria=Criteria(max_failed=1)).verdicts()["verdict_false"] != "withheld"
+
+
 def test_bad_plans_rejected():
     kw = dict(generate=P.generate, analyses=[P.student], truths=P.truths, conclude=P.conclude, endings=P.ENDINGS)
     with pytest.raises(ValueError):

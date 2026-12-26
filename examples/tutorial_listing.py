@@ -6,7 +6,8 @@ from plancheck import Plan, run
 # 1. The scenarios: program effect in the low and in the high group (SD units)
 EFFECTS = {"only low": (0.5, 0.0),                                    # the claim is true
            "none": (0.0, 0.0), "same": (0.5, 0.5),                    # the claim is false ...
-           "smaller": (0.5, 0.2), "only high": (0.0, 0.5)}            # ... in four ways
+           "smaller": (0.5, 0.2), "harm": (0.5, -0.2),
+           "only high": (0.0, 0.5)}                                   # ... in five ways
 
 def truths(scenario):
     low, high = EFFECTS[scenario]
@@ -17,14 +18,17 @@ def generate(rng, n, scenario):
     low, high = EFFECTS[scenario]
     return [rng.normal(mean, 1, n) for mean in (0, low, 0, high)]
 
-# 3. The analysis: one linear model, three contrasts of the cell means
+# 3. The analysis: one linear model with four cell means, three contrasts
+CONTRASTS = {"interaction": (-1, 1, 1, -1), "low": (-1, 1, 0, 0), "high": (0, 0, -1, 1)}
+
 def model(cells):
-    n, m = len(cells[0]), [c.mean() for c in cells]
-    df, s2 = 4 * n - 4, np.mean([c.var(ddof=1) for c in cells])
-    low, high = m[1] - m[0], m[3] - m[2]
+    cells = [c[np.isfinite(c)] for c in cells]                        # drop missing scores
+    n, m = np.array([len(c) for c in cells]), np.array([c.mean() for c in cells])
+    df = n.sum() - 4
+    s2 = sum(((c - c.mean()) ** 2).sum() for c in cells) / df         # pooled error variance
     out = {}
-    for name, est, k in (("interaction", low - high, 4), ("low", low, 2), ("high", high, 2)):
-        se = np.sqrt(s2 * k / n)
+    for name, w in CONTRASTS.items():
+        est, se = np.dot(w, m), np.sqrt(s2 * np.sum(np.square(w) / n))
         half = stats.t.ppf(.975, df) * se
         out[name] = (est, est - half, est + half, 2 * stats.t.sf(abs(est / se), df))
     return out
@@ -41,7 +45,7 @@ def conclude(row):
             return "both groups"
     return "another pattern"
 
-plan = Plan(scenarios={"true": "only low", "false": ["none", "same", "smaller", "only high"]},
+plan = Plan(scenarios={"true": "only low", "false": ["none", "same", "smaller", "harm", "only high"]},
             truths=truths, generate=generate, analyses=[model], conclude=conclude,
             endings=["only the low group", "both groups", "no difference shown", "another pattern"],
             target="only the low group")

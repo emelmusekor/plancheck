@@ -10,15 +10,19 @@ to report is true and in one or more where it is false, and counts how often the
 It also reports the usual per-estimand checks (bias, coverage, power or Type I error, each with its Monte Carlo
 standard error).
 
-`plancheck` is a simulation aid. It is not a new statistical method. It packages the template script
-`plan_check_template.py` of the accompanying tutorial, with the same judging rules, so that a plan can be written in a
-few functions and checked with one call.
+`plancheck` is a simulation aid. It is not a new statistical method. General tools can run the same simulations: in R,
+DeclareDesign (Blair et al., 2019) evaluates any summary of a declared design, and SimDesign organizes simulation loops.
+plancheck is for Python and is limited to one question, how often a plan ends in each of its conclusions.
+
+The program printed in the accompanying tutorial is `examples/tutorial_listing.py`. The package grew out of the template
+script of an earlier version of that work (`plan_check_template.py`, in the archive https://doi.org/10.5281/zenodo.25112668)
+and uses the same judging rules.
 
 ## Install
 
 ```
-pip install https://github.com/emelmusekor/plancheck/releases/download/v0.2.0/plancheck-0.2.0-py3-none-any.whl
-pip install "plancheck[mixture] @ https://github.com/emelmusekor/plancheck/releases/download/v0.2.0/plancheck-0.2.0-py3-none-any.whl"   # adds scikit-learn, used by the mixture example
+pip install https://github.com/emelmusekor/plancheck/releases/download/v0.3.0/plancheck-0.3.0-py3-none-any.whl
+pip install "plancheck[mixture] @ https://github.com/emelmusekor/plancheck/releases/download/v0.3.0/plancheck-0.3.0-py3-none-any.whl"   # adds scikit-learn, used by the mixture example
 ```
 
 Python 3.10 or later; numpy and scipy. Not on PyPI.
@@ -74,7 +78,11 @@ if __name__ == "__main__":
 The scenarios are named once: `scenarios={"true": name, "false": name}`, where "true" is the scenario in which the
 target conclusion is right. If the conclusion can be false in several ways, give a list: `"false": [name1, name2, ...]`.
 Each false scenario is counted and judged on its own, and adding one does not change the data of the others. An analysis that raises an exception is recorded, not skipped: its estimands become NaN, its
-name is listed in `row["failed"]`, and `conclude` can return an ending such as "failed fit".
+name is listed in `row["failed"]`, and `conclude` can return an ending such as "failed fit". A plan whose analysis does not
+run never reaches the target, and a target rate of 0 would look like a met criterion. If an analysis fails, or an estimand is
+not finite, in more than `max_failed` (.05) of the data sets of a scenario, its verdict is therefore **withheld**, and the report
+prints a warning. A result that is wrong but finite cannot be noticed by the package: compare your analysis function with
+established software on one data set, including unequal groups and missing values if the study may have them.
 
 ## Reading the output
 
@@ -88,11 +96,12 @@ near 0). These check each step alone.
 *How the plan ends*: the share of data sets ending in each conclusion, per scenario, with MCSE sqrt(p(1-p)/R), the
 denominator being all R data sets (failed fits included). Then the plan-level criteria: the target must be reached in at
 least `plan_true` (.80) of data sets where it is true and in at most `plan_false` (.05) where it is false. Each side gets
-one of three verdicts:
+one of these verdicts:
 
 - **met**: the rate is on the right side of the threshold by more than 2 MCSE;
 - **undetermined**: the rate is within 2 MCSE of the threshold (increase R, or report it as undetermined);
-- **not met**: the rate is on the wrong side by more than 2 MCSE.
+- **not met**: the rate is on the wrong side by more than 2 MCSE;
+- **withheld**: an analysis failed in too many data sets of this scenario (see above).
 
 For the verdict the MCSE uses max(p(1-p), thr(1-thr)) so that a rate of 0 or 1 does not get a zero MCSE.
 The plan tells a true from a false scenario only as far as their target rates differ. With several false scenarios the plan
@@ -130,11 +139,15 @@ parameter is zero. A compound claim is usually false in more than one way; list 
 
 | File | Plan | Notes |
 |---|---|---|
+| `examples/tutorial_listing.py` | interaction test, then the effect in each group; five false scenarios | the program printed in the tutorial; about 15 seconds |
+| `examples/tutorial_plan_b.py` | the same with an equivalence rule for "no effect in the high group" | plan B of the tutorial |
 | `examples/quickstart.py` | normality pretest, then t or Mann-Whitney | seconds |
-| `examples/pretest_ttest.py` | Levene's test, then Student's or Welch's t; swept over the SD ratio | reproduces `second_chain_pretest.py` |
-| `examples/scale_plan.py` | parallel analysis, then regression on two subscale means; swept over a wording-factor loading | reproduces `scale_plan_sensitivity.py` |
+| `examples/pretest_ttest.py` | Levene's test, then Student's or Welch's t; swept over the SD ratio | same decisions as `second_chain_pretest.py` of the archive on the same data; `results/two_stage/` was made with a faster vectorized script |
+| `examples/scale_plan.py` | parallel analysis, then regression on two subscale means; swept over a wording-factor loading | reproduces `scale_plan_sensitivity.py` of the archive |
 | `examples/subgroup_claim.py` | interaction test, then the effect in each group; the claim "helps only the low group" with four false scenarios | protocol in `criteria/`, output in `results/subgroup_claim/`; rates also computed without simulation |
-| `examples/toy_mixture.py` | Gaussian mixture with BIC, then logistic regression of the class split | needs scikit-learn; reproduces `plan_check_template.py` |
+| `examples/subgroup_added.py` | the same plans with a harmful effect in the high group | added after the results of the protocol were known; output in `results/subgroup_added/` |
+| `examples/rochon_check.py` | Shapiro-Wilk pretest, then t or Mann-Whitney | 15 published rates (Rochon et al., 2012) recomputed; output in `results/rochon_check/` |
+| `examples/toy_mixture.py` | Gaussian mixture with BIC, then logistic regression of the class split | needs scikit-learn; reproduces `plan_check_template.py` of the archive |
 
 All examples use simulated data only.
 
@@ -151,5 +164,8 @@ The tests run on Linux, macOS, and Windows with every change (`.github/workflows
 
 See `docs/api.md` for the API reference. MIT license. Author: DoYong Kim (ORCID 0009-0001-9832-1771). The code was written with
 an AI assistant (Claude, Anthropic).
+
+`checks/` holds an earlier check against published results, made with the code from which the package was developed
+(`checks/published_results`), and a second implementation of two examples in R (`checks/r_version`).
 
 `criteria/` holds protocols deposited before the simulation they describe was written or run.
