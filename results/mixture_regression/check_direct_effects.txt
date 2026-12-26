@@ -1,0 +1,15 @@
+two classes, related     0  related: difference 2.3e-13, gain 0.00000   unrelated: difference 2.3e-13, gain 0.00000   one class: difference 0.0e+00
+two classes, related     1  related: difference 4.5e-13, gain 0.00000   unrelated: difference 0.0e+00, gain 0.00001   one class: difference 0.0e+00
+two classes, related     2  related: difference 2.3e-13, gain 0.00000   unrelated: difference 0.0e+00, gain 0.00000   one class: difference 0.0e+00
+no classes               0  related: difference 0.0e+00, gain 0.00001   unrelated: difference 2.3e-13, gain 0.00002   one class: difference 0.0e+00
+no classes               1  related: difference 0.0e+00, gain 0.00001   unrelated: difference 0.0e+00, gain 0.00001   one class: difference 2.3e-13
+no classes               2  related: difference 2.3e-13, gain 0.00004   unrelated: difference 2.3e-13, gain 0.00007   one class: difference 2.3e-13
+two classes, unrelated   0  related: difference 0.0e+00, gain 0.00000   unrelated: difference 0.0e+00, gain 0.00000   one class: difference 0.0e+00
+two classes, unrelated   1  related: difference 2.3e-13, gain 0.00000   unrelated: difference 0.0e+00, gain 0.00000   one class: difference 4.5e-13
+two classes, unrelated   2  related: difference 2.3e-13, gain 0.00000   unrelated: difference 0.0e+00, gain 0.00000   one class: difference 0.0e+00
+three classes            0  related: difference 2.3e-13, gain 0.00001   unrelated: difference 0.0e+00, gain 0.00000   one class: difference 0.0e+00
+three classes            1  related: difference 2.3e-13, gain 0.00000   unrelated: difference 0.0e+00, gain 0.00001   one class: difference 2.3e-13
+three classes            2  related: difference 0.0e+00, gain 0.00000   unrelated: difference 2.3e-13, gain 0.00001   one class: difference 2.3e-13
+N = 20,000: largest error of class means, direct effects, and logistic slope 0.025
+largest differences: 4.5e-13 (two classes), 4.5e-13 (one class); largest gain of BFGS 0.00007
+check passed

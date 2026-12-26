@@ -1,0 +1,5 @@
+  97  2 chosen, a true class is split (less than 80% in one class)
+   7  2 chosen, merged: 1 and 2
+   8  2 chosen, merged: 1 and 3
+ 263  2 chosen, merged: 2 and 3
+ 125  3 classes chosen
