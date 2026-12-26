@@ -1,7 +1,7 @@
 """Plan B of the tutorial: "no effect in the high group" needs a 95% interval inside +-0.20.  SIMULATED DATA ONLY."""
 from dataclasses import replace
 from plancheck import run
-from tutorial_listing import plan
+from tutorial_listing import criteria, plan
 
 def conclude_b(row):
     diff, low, high = row["interaction"], row["low"], row["high"]     # (estimate, lower, upper, p)
@@ -18,4 +18,4 @@ def conclude_b(row):
 plan_b = replace(plan, conclude=conclude_b, endings=[*plan.endings, "high group unresolved"])
 
 if __name__ == "__main__":
-    print(run(plan_b, n=256, R=1000, seed=1))
+    print(run(plan_b, n=256, R=1000, seed=1, criteria=criteria))

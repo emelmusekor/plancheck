@@ -1,0 +1,9 @@
+rule,direct,n,R,scenario,target_rate,mcse,verdict,regression_alone,ending: one class,"ending: two classes, related to z","ending: two classes, not related",ending: three or more classes,ending: failed fit
+1,0.0,300,1000,"two classes, related",1.0,0.0,met,1.0,0.0,1.0,0.0,0.0,0.0
+1,0.0,300,1000,no classes,0.041,0.006270486424512854,undetermined,,0.0,0.041,0.959,0.0,0.0
+1,0.0,300,1000,"two classes, unrelated",0.055,0.00720936890441875,undetermined,0.057,0.0,0.055,0.944,0.001,0.0
+1,0.0,300,1000,three classes,0.573,0.015641962792437528,not met,,0.0,0.573,0.194,0.233,0.0
+2,0.0,300,1000,"two classes, related",0.988,0.003443254274665176,met,1.0,0.012,0.988,0.0,0.0,0.0
+2,0.0,300,1000,no classes,0.0,0.0,met,,1.0,0.0,0.0,0.0,0.0
+2,0.0,300,1000,"two classes, unrelated",0.055,0.00720936890441875,undetermined,0.057,0.008,0.055,0.936,0.001,0.0
+2,0.0,300,1000,three classes,0.573,0.015641962792437528,not met,,0.0,0.573,0.194,0.233,0.0

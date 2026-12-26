@@ -1,7 +1,7 @@
 """The code printed in the tutorial, complete and runnable.  SIMULATED DATA ONLY."""
 import numpy as np
 from scipy import stats
-from plancheck import Plan, run
+from plancheck import Criteria, Plan, run
 
 # 1. The scenarios: program effect in the low and in the high group (SD units)
 EFFECTS = {"only low": (0.5, 0.0),                                    # the claim is true
@@ -50,5 +50,7 @@ plan = Plan(scenarios={"true": "only low", "false": ["none", "same", "smaller", 
             endings=["only the low group", "both groups", "no difference shown", "another pattern"],
             target="only the low group")
 
+criteria = Criteria(plan_true=.80, plan_false=.05)                    # the conclusion rates that are acceptable
+
 if __name__ == "__main__":
-    print(run(plan, n=256, R=1000, seed=1))
+    print(run(plan, n=256, R=1000, seed=1, criteria=criteria))

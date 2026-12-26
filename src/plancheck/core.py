@@ -352,6 +352,9 @@ class Sweep:
                      + (f"  (highest: {d['false_scenario']})" if len(self.results[0][1].plan.false_scenarios) > 1 else ""))
         return "\n".join(L)
 
+    def __str__(self):
+        return self.report()
+
     def to_csv(self, path):
         data = self.table()
         with open(path, "w", encoding="utf-8", newline="") as fh:

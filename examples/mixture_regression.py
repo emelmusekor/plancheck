@@ -175,7 +175,7 @@ if __name__ == "__main__":
             print(f"  {s:24s} {d['p']:.3f} ({d['mcse']:.3f})  {d['verdict']:12s}  endings {[round(sh[s][e], 3) for e in ENDINGS]}")
     if a.out:
         os.makedirs(a.out, exist_ok=True)
-        stem = os.path.join(a.out, f"mixture_direct{a.direct:.1f}")
+        stem = os.path.join(a.out, f"mixture_n{a.n}_direct{a.direct:.1f}")
         with open(stem + ".csv", "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
         with open(stem + "_runinfo.json", "w", encoding="utf-8", newline="\n") as fh:

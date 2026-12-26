@@ -1,0 +1,46 @@
+R = 5000, n = 256, seed = 20261231.  MCSE of a rate at R replications is at most 0.007.
+
+=== scenario: only low ===
+estimand         truth    mean     bias (MCSE)   cover (MCSE)   reject (MCSE)     n  flags
+interaction      0.500   0.500   -0.000 (0.002)  0.952 (0.003)   0.983 (0.002)  5000  bias:ok cover:ok power:ok
+low              0.500   0.498   -0.002 (0.002)  0.954 (0.003)   0.931 (0.004)  5000  bias:ok cover:ok power:ok
+high             0.000  -0.002   -0.002 (0.002)  0.950 (0.003)   0.050 (0.003)  5000  bias:ok cover:ok type I:ok
+
+=== scenario: none ===
+estimand         truth    mean     bias (MCSE)   cover (MCSE)   reject (MCSE)     n  flags
+interaction      0.000  -0.000   -0.000 (0.002)  0.949 (0.003)   0.051 (0.003)  5000  bias:ok cover:ok type I:ok
+low              0.000   0.002   +0.002 (0.002)  0.949 (0.003)   0.051 (0.003)  5000  bias:ok cover:ok type I:ok
+high             0.000   0.002   +0.002 (0.002)  0.957 (0.003)   0.043 (0.003)  5000  bias:ok cover:ok type I:FAIL
+
+=== scenario: same ===
+estimand         truth    mean     bias (MCSE)   cover (MCSE)   reject (MCSE)     n  flags
+interaction      0.000   0.000   +0.000 (0.002)  0.951 (0.003)   0.049 (0.003)  5000  bias:ok cover:ok type I:ok
+low              0.500   0.499   -0.001 (0.002)  0.950 (0.003)   0.933 (0.004)  5000  bias:ok cover:ok power:ok
+high             0.500   0.499   -0.001 (0.002)  0.953 (0.003)   0.934 (0.004)  5000  bias:ok cover:ok power:ok
+
+=== scenario: smaller ===
+estimand         truth    mean     bias (MCSE)   cover (MCSE)   reject (MCSE)     n  flags
+interaction      0.300   0.299   -0.001 (0.002)  0.946 (0.003)   0.683 (0.007)  5000  bias:ok cover:ok power:FAIL
+low              0.500   0.502   +0.002 (0.002)  0.952 (0.003)   0.934 (0.004)  5000  bias:ok cover:ok power:ok
+high             0.200   0.203   +0.003 (0.002)  0.952 (0.003)   0.284 (0.006)  5000  bias:ok cover:ok power:FAIL
+
+=== scenario: harm ===
+estimand         truth    mean     bias (MCSE)   cover (MCSE)   reject (MCSE)     n  flags
+interaction      0.700   0.699   -0.001 (0.002)  0.951 (0.003)   1.000 (0.000)  5000  bias:ok cover:ok power:ok
+low              0.500   0.498   -0.002 (0.002)  0.953 (0.003)   0.932 (0.004)  5000  bias:ok cover:ok power:ok
+high            -0.200  -0.201   -0.001 (0.002)  0.952 (0.003)   0.287 (0.006)  5000  bias:ok cover:ok power:FAIL
+
+=== scenario: only high ===
+estimand         truth    mean     bias (MCSE)   cover (MCSE)   reject (MCSE)     n  flags
+interaction     -0.500  -0.498   +0.002 (0.002)  0.951 (0.003)   0.984 (0.002)  5000  bias:ok cover:ok power:ok
+low              0.000  -0.002   -0.002 (0.002)  0.954 (0.003)   0.046 (0.003)  5000  bias:ok cover:ok type I:ok
+high             0.500   0.497   -0.003 (0.002)  0.949 (0.003)   0.932 (0.004)  5000  bias:ok cover:ok power:ok
+
+=== how the plan ends (share of data sets, MCSE) ===
+ending                       only low              none              same           smaller              harm         only high
+only the low group      0.883 (0.005)     0.004 (0.001)     0.006 (0.001)     0.518 (0.007)     0.695 (0.007)     0.000 (0.000)   <- target
+both groups             0.021 (0.002)     0.000 (0.000)     0.020 (0.002)     0.143 (0.005)     0.000 (0.000)     0.000 (0.000)
+no difference shown     0.017 (0.002)     0.949 (0.003)     0.951 (0.003)     0.317 (0.007)     0.000 (0.000)     0.016 (0.002)
+another pattern         0.079 (0.004)     0.047 (0.003)     0.023 (0.002)     0.021 (0.002)     0.305 (0.007)     0.984 (0.002)
+plan-level criteria: 'only the low group' reached in 0.883 of data sets where it is true (>= 0.8: met) and in 0.004 where it is false by 'none' (<= 0.05: met), 0.006 where it is false by 'same' (<= 0.05: met), 0.518 where it is false by 'smaller' (<= 0.05: not met), 0.695 where it is false by 'harm' (<= 0.05: not met), 0.000 where it is false by 'only high' (<= 0.05: met).
+A rate within 2 MCSE of a threshold is 'undetermined', not a pass or a fail.

@@ -1,5 +1,9 @@
 name: simulate mixture example
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      n: {description: "sample size", default: "300"}
+      direct: {description: "direct effects (JSON list)", default: '["0.0", "0.1", "0.2", "0.3", "0.4"]'}
 permissions:
   contents: read
 env:
@@ -22,13 +26,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        direct: ["0.0", "0.1", "0.2", "0.3", "0.4"]
+        direct: ${{ fromJSON(inputs.direct) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.14"}
       - run: pip install .
-      - run: python examples/mixture_regression.py --R 1000 --direct ${{ matrix.direct }} --workers 4 --out out
+      - run: python examples/mixture_regression.py --n ${{ inputs.n }} --R 1000 --direct ${{ matrix.direct }} --workers 4 --out out
       - uses: actions/upload-artifact@v4
         with: {name: "direct${{ matrix.direct }}", path: out}
