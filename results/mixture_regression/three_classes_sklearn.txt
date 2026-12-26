@@ -1,0 +1,1 @@
+number of classes chosen by BIC (1-4) in 100 data sets with three classes: {2: 80, 3: 20}

@@ -182,7 +182,8 @@ See `docs/api.md` for the API reference. MIT license. Author: DoYong Kim (ORCID 
 an AI assistant (Claude, Anthropic).
 
 `checks/` holds an earlier check against published results, made with the code from which the package was developed
-(`checks/published_results`), a second implementation of two examples in R (`checks/r_version`), and the first plan of the
-tutorial written with the R package DeclareDesign (`checks/declaredesign`).
+(`checks/published_results`), a second implementation of two examples in R (`checks/r_version`), the first plan of the
+tutorial written with the R package DeclareDesign (`checks/declaredesign`), and an independent program for the example on full
+mediation (`checks/mediation`).
 
 `criteria/` holds protocols deposited before the simulation they describe was written or run.

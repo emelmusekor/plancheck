@@ -1,4 +1,4 @@
-name: three classes, scikit-learn alone
+name: mixture example, comparisons with scikit-learn
 on: workflow_dispatch
 permissions:
   contents: read
@@ -7,9 +7,13 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [three_classes_sklearn, no_classes_starts]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.14"}
-      - run: pip install scikit-learn
-      - run: python results/mixture_regression/three_classes_sklearn.py
+      - run: pip install ".[mixture]"
+      - run: python results/mixture_regression/${{ matrix.script }}.py

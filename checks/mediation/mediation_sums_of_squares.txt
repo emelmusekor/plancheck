@@ -1,0 +1,6 @@
+N = 200, direct effect of 0.1 not significant, noncentral t: 0.7448
+N = 1600, direct effect of 0.1 not significant, noncentral t: 0.0405
+N = 200, R = 60,000, full mediation: full mediation 0.9485, partial mediation 0.0511
+N = 200, R = 60,000, direct effect of 0.1: full mediation 0.7427, partial mediation 0.2569
+N = 200, R = 60,000, direct effect of -0.1: full mediation 0.7427, partial mediation 0.2570
+N = 200, R = 60,000, common cause of M and Y: full mediation 0.7290, partial mediation 0.2365
