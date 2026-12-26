@@ -98,3 +98,22 @@ def test_subgroup_example():
         p = G.exact_rate("A", 128, *G.ALL[s])
         assert abs(sh[G.TARGET] - p) < 4 * (max(p * (1 - p), 0.01) / 400) ** 0.5
     assert G.exact_rate("B", 1024, 0.5, 0.0) > 0.98 and G.exact_rate("B", 64, 0.5, 0.0) < 1e-6
+
+
+def test_mixture_example():
+    """One class against the closed form, two well-separated classes against scikit-learn, and the two rules on one run."""
+    import numpy as np
+    import mixture_regression as M
+    d = M.generate(np.random.default_rng(4), 300, M.TRUE, 0.0)
+    X = (d["ind"] - d["ind"].mean(0)) / d["ind"].std(0)
+    S = np.cov(X.T, bias=True) + 1e-6 * np.eye(4)
+    ll = -.5 * (300 * (4 * np.log(2 * np.pi) + np.linalg.slogdet(S)[1]) + np.einsum("ij,jk,ik", X, np.linalg.inv(S), X))
+    assert abs(M.fit_mixture(X, 1, np.random.default_rng(0))[0] - (-2 * ll + 14 * np.log(300))) < 1e-6
+    bic, P = M.fit_mixture(X, 2, np.random.default_rng(0))
+    assert np.allclose(P.sum(1), 1) and max(np.mean(P.argmax(1) == d["c"]), np.mean(P.argmax(1) != d["c"])) > .9
+    mixture = pytest.importorskip("sklearn.mixture")
+    assert abs(bic - mixture.GaussianMixture(2, n_init=5, tol=1e-8, max_iter=2000, random_state=0).fit(X).bic(X)) < .01
+    res = M.both_rules(0.0, n=150, R=3, seed=1)
+    for s in res[1].rows:
+        for r1, r2 in zip(res[1].rows[s], res[2].rows[s]):
+            assert r1["bic"] is r2["bic"] and (r1["ending"] == r2["ending"] or r2["ending"] == "one class")

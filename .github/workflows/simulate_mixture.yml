@@ -1,0 +1,34 @@
+name: simulate mixture example
+on: workflow_dispatch
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: "1"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - run: pip install ".[mixture]"
+      - run: set -o pipefail; python results/mixture_regression/check_em.py | tee check_em.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: check, path: check_em.txt}
+  main:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        direct: ["0.0", "0.1", "0.2", "0.3", "0.4"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - run: pip install .
+      - run: python examples/mixture_regression.py --R 1000 --direct ${{ matrix.direct }} --workers 4 --out out
+      - uses: actions/upload-artifact@v4
+        with: {name: "direct${{ matrix.direct }}", path: out}
