@@ -7,9 +7,18 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [300, 600]
+        direct: ["0.0", "0.4"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.14"}
       - run: pip install .
-      - run: python results/mixture_regression/more_starts.py
+      - run: python results/mixture_regression/more_starts.py --n ${{ matrix.n }} --direct ${{ matrix.direct }} --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: starts_n${{ matrix.n }}_direct${{ matrix.direct }}
+          path: out

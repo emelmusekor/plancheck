@@ -1,0 +1,42 @@
+{
+  "seed": 20270102,
+  "R": 1000,
+  "n": 1200,
+  "workers": 4,
+  "scenarios": {
+    "true": "two classes, related",
+    "false": [
+      "no classes",
+      "two classes, unrelated",
+      "three classes"
+    ]
+  },
+  "target": "two classes, related to z",
+  "settings": {
+    "direct": 0.4,
+    "rule": 3
+  },
+  "criteria": {
+    "rel_bias": 0.1,
+    "small_truth": 0.05,
+    "small_bias_sd": 0.1,
+    "coverage": [
+      0.91,
+      0.98
+    ],
+    "power": 0.8,
+    "alpha": 0.05,
+    "typeI_k": 2.0,
+    "plan_true": 0.8,
+    "plan_false": 0.05,
+    "band": 2.0,
+    "max_failed": 0.05
+  },
+  "python": "3.14.11",
+  "plancheck": "0.3.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "not installed",
+  "started": "2026-12-26T06:24:49+00:00",
+  "elapsed_seconds": 2624.34
+}
