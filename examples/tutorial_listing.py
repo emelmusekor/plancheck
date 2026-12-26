@@ -50,7 +50,7 @@ plan = Plan(scenarios={"true": "only low", "false": ["none", "same", "smaller", 
             endings=["only the low group", "both groups", "no difference shown", "another pattern"],
             target="only the low group")
 
-criteria = Criteria(plan_true=.80, plan_false=.05)                    # the conclusion rates that are acceptable
+criteria = Criteria(plan_true=.80, plan_false=.05)                    # acceptable conclusion rates
 
 if __name__ == "__main__":
     print(run(plan, n=256, R=1000, seed=1, criteria=criteria))

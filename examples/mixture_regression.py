@@ -4,7 +4,7 @@ SIMULATED DATA ONLY.  Protocol: criteria/protocol_mixture_regression_2026-12-26.
 Hoped-for conclusion: "two groups of persons exist, and membership is related to z".
 Rule 1 (planned) lets BIC choose among two to four classes, rule 2 (revised) among one to four.
 
-    python mixture_regression.py --R 100                  # about a minute, direct effect 0.2
+    python mixture_regression.py --R 25                   # direct effect 0.2; one to several minutes
     python mixture_regression.py --R 1000 --direct 0.2 --workers 4 --out ../results/mixture_regression
 """
 import argparse
