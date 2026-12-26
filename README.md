@@ -150,6 +150,7 @@ parameter is zero. A compound claim is usually false in more than one way; list 
 | `examples/subgroup_added.py` | the same plans with a harmful effect in the high group | added after the results of the protocol were known; output in `results/subgroup_added/` |
 | `examples/rochon_check.py` | Shapiro-Wilk pretest, then t or Mann-Whitney | 15 published rates (Rochon et al., 2012) recomputed; output in `results/rochon_check/` |
 | `examples/mixture_regression.py` | Gaussian mixture with BIC, then logistic regression of the classes; three false scenarios, two rules | protocol in `criteria/`, output in `results/mixture_regression/`; run on GitHub with `.github/workflows/simulate_mixture.yml` |
+| `examples/mixture_direct_effects.py` | the same with a model that includes the direct effects of the covariate, then a likelihood-ratio test (rule 3) | protocol in `criteria/`, output (`revision_*`) in `results/mixture_regression/`; run on GitHub with `.github/workflows/simulate_mixture_revision.yml` |
 | `examples/toy_mixture.py` | Gaussian mixture with BIC, then logistic regression of the class split | needs scikit-learn; reproduces `plan_check_template.py` of the archive |
 
 All examples use simulated data only.
@@ -169,6 +170,7 @@ See `docs/api.md` for the API reference. MIT license. Author: DoYong Kim (ORCID 
 an AI assistant (Claude, Anthropic).
 
 `checks/` holds an earlier check against published results, made with the code from which the package was developed
-(`checks/published_results`), and a second implementation of two examples in R (`checks/r_version`).
+(`checks/published_results`), a second implementation of two examples in R (`checks/r_version`), and the first plan of the
+tutorial written with the R package DeclareDesign (`checks/declaredesign`).
 
 `criteria/` holds protocols deposited before the simulation they describe was written or run.
