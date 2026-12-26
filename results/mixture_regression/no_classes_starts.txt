@@ -1,0 +1,21 @@
+direct effect 0.0, first 400 data sets without classes
+   ten starts: two classes chosen 1.000, two classes related to z 0.037
+   scikit-learn, two starts, 2 to 4 classes: two classes chosen 1.000, two classes related to z 0.035
+   scikit-learn, two starts, 2 to 5 classes: two classes chosen 1.000, two classes related to z 0.035
+   BIC with 2 classes: two starts worse by more than 0.1 in 0.505, better in 0.037
+   BIC with 3 classes: two starts worse by more than 0.1 in 0.760, better in 0.092
+   BIC with 4 classes: two starts worse by more than 0.1 in 0.775, better in 0.182
+direct effect 0.2, first 400 data sets without classes
+   ten starts: two classes chosen 0.998, two classes related to z 0.388
+   scikit-learn, two starts, 2 to 4 classes: two classes chosen 1.000, two classes related to z 0.468
+   scikit-learn, two starts, 2 to 5 classes: two classes chosen 1.000, two classes related to z 0.468
+   BIC with 2 classes: two starts worse by more than 0.1 in 0.445, better in 0.035
+   BIC with 3 classes: two starts worse by more than 0.1 in 0.733, better in 0.100
+   BIC with 4 classes: two starts worse by more than 0.1 in 0.835, better in 0.115
+direct effect 0.4, first 400 data sets without classes
+   ten starts: two classes chosen 0.995, two classes related to z 0.725
+   scikit-learn, two starts, 2 to 4 classes: two classes chosen 0.998, two classes related to z 0.775
+   scikit-learn, two starts, 2 to 5 classes: two classes chosen 0.998, two classes related to z 0.775
+   BIC with 2 classes: two starts worse by more than 0.1 in 0.160, better in 0.013
+   BIC with 3 classes: two starts worse by more than 0.1 in 0.723, better in 0.090
+   BIC with 4 classes: two starts worse by more than 0.1 in 0.818, better in 0.138
